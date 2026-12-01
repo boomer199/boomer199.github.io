@@ -1,5 +1,6 @@
-// Hero: the San Juan Mountains south of Telluride as stacked ridgelines, from USGS elevation data
-// (data/telluride.json). The hero is pinned while you scroll, and scrolling flies the camera over the ridges.
+// Hero: the San Juan Mountains around Telluride as stacked ridgelines, from USGS elevation data
+// (data/telluride.json). Each line runs north to south. The hero is pinned while you scroll, and scrolling
+// flies the camera west from above the town, down the valley and out to Wilson Peak.
 import * as THREE from "three";
 import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
@@ -40,7 +41,7 @@ const width = dem.widthM / 1000;      // 1 unit is 1 km
 const depth = dem.depthM / 1000;
 const span = ((dem.maxM - dem.minM) / 1000) * EXAGGERATION;
 const X = (c) => (c / (cols - 1) - 0.5) * width;
-const Z = (r) => -(r / (rows - 1)) * depth;                 // row 0 is the north edge, nearest the camera
+const Z = (r) => -(r / (rows - 1)) * depth;                 // row 0 is the east edge, nearest the camera
 const Y = (r, c) => (raw[r * cols + c] / 255) * span;
 
 // Paper-coloured surface that hides the lines behind each ridge.
@@ -68,7 +69,7 @@ const surfaceMat = new THREE.MeshBasicMaterial({
 const terrain = new THREE.Group();
 terrain.add(new THREE.Mesh(surfaceGeo, surfaceMat));
 
-// One ridgeline per row, running east to west. Lines fade into the paper with distance, and the
+// One ridgeline per row, running north to south. Lines fade into the paper with distance, and the
 // highest ground is picked out in cobalt.
 const segPos = [];
 const segCol = [];
@@ -91,7 +92,7 @@ lineGeo.setPositions(segPos);
 lineGeo.setColors(segCol);
 const lineMat = new LineMaterial({ vertexColors: true, linewidth: 1.2, worldUnits: false, fog: true });
 terrain.add(new LineSegments2(lineGeo, lineMat));
-terrain.position.x = 4;   // shift east so the labelled places sit right of the text column
+terrain.position.x = 0;
 scene.add(terrain);
 
 // Labels pinned to real places, positioned in HTML so the text stays sharp.
@@ -122,10 +123,17 @@ function placeLabels(w, h) {
 }
 
 // ---------- Camera path ----------
-// Scroll progress 0 looks across the valley at the peaks; 1 has flown south over the ridges.
-const path = {
-  from: { pos: new THREE.Vector3(0.9, 3.1, 1.8), look: new THREE.Vector3(1.1, 0.35, -12) },
-  to: { pos: new THREE.Vector3(2.2, 3.9, -9), look: new THREE.Vector3(-0.4, 1.1, -22) },
+// Scroll progress 0 looks west down the valley at Telluride; 1 arrives at Wilson Peak.
+// Wide screens keep both places right of the text column; tall phone screens aim straight at them.
+const paths = {
+  wide: {
+    from: { pos: new THREE.Vector3(1.6, 3.6, 1.5), look: new THREE.Vector3(2.6, 0.75, -8) },
+    to: { pos: new THREE.Vector3(0.6, 4.6, -8.5), look: new THREE.Vector3(-7.8, 1.2, -21) },
+  },
+  narrow: {
+    from: { pos: new THREE.Vector3(3.4, 4.4, 1.5), look: new THREE.Vector3(3.9, 1.9, -6.5) },
+    to: { pos: new THREE.Vector3(-1.6, 5.2, -8.5), look: new THREE.Vector3(-4.9, 3.5, -21) },
+  },
 };
 const camPos = new THREE.Vector3();
 const camLook = new THREE.Vector3();
@@ -145,10 +153,11 @@ function scrollProgress() {
 
 function place() {
   const p = ease(shown);
+  const path = stage.clientWidth <= 720 ? paths.narrow : paths.wide;
   camPos.lerpVectors(path.from.pos, path.to.pos, p);
   camLook.lerpVectors(path.from.look, path.to.look, p);
   camPos.x += pointer.x * 0.6;
-  camPos.y += pointer.y * 0.25 + (stage.clientWidth <= 720 ? 0.7 : 0);
+  camPos.y += pointer.y * 0.25;
   camera.position.copy(camPos);
   camera.lookAt(camLook);
   terrain.scale.y = rise;

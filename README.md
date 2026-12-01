@@ -4,7 +4,7 @@ Personal site for Everett Villiger. Plain HTML, CSS and JavaScript, served by Gi
 
 - `index.html`: content
 - `styles.css`: layout and type
-- `js/terrain.js`: the hero, ridgelines of the mountains around Telluride that the camera flies over as you scroll
+- `js/terrain.js`: the hero, ridgelines of the mountains around Telluride, with a scroll-driven flight from the town to Wilson Peak
 - `data/telluride.json`: the elevation grid behind it (USGS data via the AWS Terrain Tiles)
 - `js/scroll.js`: the timeline rail and the project pictures opening as they scroll in
 - `js/contact.js`: builds the email link on click so the address isn't in the source
