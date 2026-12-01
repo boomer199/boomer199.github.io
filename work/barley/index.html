@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predicting barley steep time, by Everett Villiger</title>
+  <meta name="description" content="Ongoing research with USDA malting lab data on predicting how long barley needs to steep. So far a lookup table on kernel weight beats XGBoost on a new season.">
+  <meta property="og:title" content="Predicting barley steep time, by Everett Villiger">
+  <meta property="og:description" content="Ongoing research with USDA malting lab data on predicting barley steep time.">
+  <meta property="og:image" content="https://evilliger.dev/img/og.png">
+  <meta name="theme-color" content="#E8EDEF">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../css/case.css">
+  <link rel="stylesheet" href="barley.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../../">Everett Villiger</a>
+    <nav aria-label="Site">
+      <a href="../../#experience">Experience</a>
+      <a href="../../#work">Work</a>
+      <a href="../../#about">About</a>
+      <a href="../../#contact">Contact</a>
+      <a href="../../files/Everett_Villiger_Resume.pdf" download>Résumé</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="case-head">
+      <h1>Barley steep time</h1>
+      <p class="case-lede">Undergraduate research with USDA malting lab data on predicting how long each barley sample needs to soak before malting. The work is still in progress, and so far the best predictor for a new season is a lookup table on kernel weight.</p>
+      <dl class="facts">
+        <div><dt>Status</dt><dd>In progress since August 2026</dd></div>
+        <div><dt>With</dt><dd>Dr. Mahalingam's group, UW–Madison</dd></div>
+        <div><dt>Made with</dt><dd>Python, pandas, scikit-learn, XGBoost</dd></div>
+        <div><dt>Data</dt><dd>10,776 lab samples, 2007 to 2011</dd></div>
+      </dl>
+    </header>
+
+    <article class="prose">
+      <h2>What steep time is</h2>
+      <p>Malting starts with steeping, where the grain is soaked in water, rested in air, and soaked again in cycles until it reaches about 45% moisture and is ready to sprout. Barley breeders across the US send samples of new lines to a USDA malting lab, which malts each one and measures the result.</p>
+      <p>Each sample needs a different amount of steeping. The lab records how long, along with measurements of the raw grain (kernel weight, plumpness, protein, colour, moisture and sample size). The question was whether those measurements could predict the steep time before the sample goes in the water.</p>
+
+      <h2>Building the dataset</h2>
+      <p>The data came as eight spreadsheets (published crop-year tables with the grain measurements, and the lab's own steep records), and their layouts changed from year to year. I wrote a script that rebuilds one SQLite database from them, deterministically, every time it runs.</p>
+      <p>Joining them took care. One year's steep file weighed kernels as they were, while the published table used dry weight; multiplying by one minus the moisture reproduced the published numbers on all 354 rows. Comparing roughly 70,000 values that appear in both sources turned up 21 conflicts, and the script logs each one for review.</p>
+      <table>
+        <thead><tr><th>Step</th><th class="num">Samples</th></tr></thead>
+        <tbody>
+          <tr><td>Joined from the source spreadsheets</td><td class="num">10,776</td></tr>
+          <tr><td>Reached the 45% moisture target</td><td class="num">10,016</td></tr>
+          <tr><td>All seven measurements present</td><td class="num">9,999</td></tr>
+          <tr><td>Breeding samples, with the lab's reference malts removed</td><td class="num">9,664</td></tr>
+        </tbody>
+      </table>
+      <p class="note">About one sample in thirty is a reference malt the lab runs as a control. Those aren't independent samples, so they're kept out of training.</p>
+
+      <h2>The lab assigns steep time from a schedule</h2>
+      <p>The first models looked good. Kernel weight alone correlates with steep time at 0.91, and a random forest on all seven measurements got within 1.13 hours on average, against 4.03 hours for always guessing the mean.</p>
+      <p>Then the target looked strange. In 2011 it took only 16 different values across 1,614 samples, all whole hours. A note from the lab explained why. Steep times are assigned from average kernel weight using a fixed schedule, and then a correction for the region where the barley was grown is subtracted. So predicting steep time really means reverse-engineering that schedule.</p>
+
+      <figure class="demo wide" id="stairs-demo">
+        <div class="demo-bar">
+          <div class="seg" role="group" aria-label="What to draw over the data">
+            <button type="button" data-fit="stairs" aria-pressed="true">The lab's staircase</button>
+            <button type="button" data-fit="line" aria-pressed="false">A straight line</button>
+            <button type="button" data-fit="none" aria-pressed="false">Just the data</button>
+          </div>
+        </div>
+        <div class="stairs-wrap">
+          <div class="stairs-chart" id="stairs-chart"></div>
+          <div class="stairs-read" aria-live="polite">
+            <p class="kw"><b id="kw">38.0</b> mg kernel</p>
+            <p class="pred">The staircase says <b id="pred-stairs">32</b> hours.</p>
+            <p class="pred">A straight line says <b id="pred-line">32.1</b> hours.</p>
+            <p class="col" id="col-note"></p>
+          </div>
+        </div>
+        <figcaption class="demo-foot">
+          <p>Each square counts how many of the 9,664 samples had that kernel weight and steep time; darker means more. Move across the chart, or use the arrow keys, to read off a kernel weight.</p>
+        </figcaption>
+      </figure>
+
+      <p>The schedule is a staircase with treads at 24, 32 and 40 hours. They're eight hours apart, which is exactly one cycle of the lab's soak-and-rest protocol. A straight line gets close on average but is wrong almost everywhere, because the real rule jumps.</p>
+
+      <h2>Good on paper, worse on a new season</h2>
+      <p>Adding the site, the variety and the breeding program made the models better. XGBoost with those features got within 0.78 hours, which looked like a clear win. But that test kept samples from the same years as the training data. The useful question for a lab is next season, so I also held out each crop year in turn.</p>
+
+      <figure class="demo wide">
+        <div class="dumbbell" id="dumbbell"></div>
+        <figcaption class="demo-foot">
+          <p>Average error in hours. The hollow dot is a test on years the model has seen. The solid dot is a crop year it has never seen.</p>
+        </figcaption>
+      </figure>
+
+      <p>Every model gets worse on a new year, but the fancy ones fall the furthest. The plain staircase, using kernel weight alone, is the best model for a new season at 1.25 hours, and it barely moves between the two tests.</p>
+      <p>The other measurements hurt because the models use them to recognise the year. From the seven grain measurements alone, a model can name the crop year 79% of the time, against 43% for always guessing the most common one. What actually changes between seasons is a few sites' correction constants, adjusted by hand, and no feature in the data records that.</p>
+
+      <h2>41 rows that can't be right</h2>
+      <p>The biggest misses came in runs of consecutive lab numbers at a single site. Most were heavy kernels recorded at 24 hours, where the schedule says 37 to 44. Were those samples really steeped that much shorter, or was the number written down wrong?</p>
+      <p>The grain itself can answer that. A sample that steeps for less time should come out a little drier, about 0.08 moisture points per hour across the whole dataset. So I compared each group's moisture with its site's average.</p>
+      <table>
+        <thead><tr><th>Recorded time compared with the schedule</th><th class="num">Samples</th><th class="num">Expected moisture change</th><th class="num">Observed</th></tr></thead>
+        <tbody>
+          <tr><td>More than 8 hours short</td><td class="num">41</td><td class="num">−1.00</td><td class="num">0.00</td></tr>
+          <tr><td>6 to 8 hours short</td><td class="num">127</td><td class="num">−0.58</td><td class="num">−0.68</td></tr>
+          <tr><td>3 to 6 hours short</td><td class="num">688</td><td class="num">−0.39</td><td class="num">−0.41</td></tr>
+          <tr><td>Within 3 hours</td><td class="num">8,501</td><td class="num">0.00</td><td class="num">0.07</td></tr>
+          <tr><td>3 to 6 hours long</td><td class="num">577</td><td class="num">0.35</td><td class="num">0.36</td></tr>
+        </tbody>
+      </table>
+      <p>Samples a few hours off the schedule show exactly the moisture change they should, so those were real steeps and stay in. The 41 that are more than eight hours short show no change at all. They steeped normally and the time was recorded wrong, so they're flagged and left out. That's 0.4% of the data.</p>
+
+      <h2>Where it stands in December 2026</h2>
+      <p>For a brand-new season, the recommendation is the staircase on kernel weight in half-milligram steps. It's simple enough to check by hand and beats every model I trained on that test. I tried a dozen ways to combine it with XGBoost to get the best of both. None was better on both tests at once, which suggests the trade-off comes from the data itself.</p>
+      <p>The project is still going. I think the biggest remaining gain would come from the lab's correction table as it stood in each year, rather than only the current version. Describing varieties by what they are, such as their parentage and whether they're hulless, instead of by name might also help, since most varieties appear in only one season.</p>
+
+      <nav class="case-next" aria-label="Next project">
+        <p>Next project</p>
+        <a href="../jae/">JAE</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Everett Villiger</p>
+    <p><a href="../../">Back to the home page</a></p>
+  </footer>
+
+  <script src="barley.js" defer></script>
+</body>
+</html>

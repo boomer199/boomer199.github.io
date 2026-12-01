@@ -1,0 +1,109 @@
+.scoring-grid {
+  display: grid;
+  grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr);
+}
+
+.weights-panel {
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-right: 1px solid var(--rule);
+}
+.weights-panel h3 { margin: 0 0 1rem; font-size: var(--step-0); }
+
+.w-row {
+  display: grid;
+  grid-template-columns: 1fr 2.2rem;
+  align-items: center;
+  gap: 0.15rem 0.5rem;
+  margin-bottom: 0.7rem;
+}
+.w-row label { grid-column: 1 / -1; font-size: var(--step--1); font-weight: 600; }
+.w-row output { text-align: right; font-variant-numeric: tabular-nums; font-size: var(--step--1); color: var(--ink-soft); }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1.5rem;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; background: var(--rule); border-radius: 2px; }
+input[type="range"]::-moz-range-track { height: 4px; background: var(--rule); border-radius: 2px; }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px; margin-top: -7px;
+  border-radius: 50%; background: var(--ink); border: 3px solid var(--sheet);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); border: 3px solid var(--sheet); }
+input[type="range"]:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+
+.must { display: flex; align-items: center; gap: 0.5rem; margin: 1.25rem 0 1rem; font-size: var(--step--1); font-weight: 600; cursor: pointer; }
+.must input { width: 1.05rem; height: 1.05rem; accent-color: var(--ink); }
+.reset {
+  font: inherit; font-size: var(--step--1); font-weight: 600;
+  background: none; border: 0; padding: 0; color: var(--cobalt);
+  text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer;
+}
+
+.ranked-panel { padding: 0.75rem 1.25rem 1.25rem; }
+.ranked { list-style: none; margin: 0; padding: 0 !important; }
+.prose .ranked li { margin: 0; line-height: 1.4; }
+
+.job { border-bottom: 1px solid var(--rule); position: relative; background: var(--sheet); }
+.job-head {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0 0.55rem;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.job-score {
+  font-size: var(--step-2);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+.job.above .job-score { color: var(--cobalt); }
+.job-main { display: flex; flex-direction: column; min-width: 0; }
+.job-title { font-weight: 700; }
+.job-where { color: var(--ink-soft); font-size: var(--step--1); }
+.job-flag { font-size: var(--step--1); font-weight: 600; color: var(--cobalt); white-space: nowrap; }
+.job-head:hover .job-title { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.job-bar { height: 3px; margin: 0 0 0.8rem 4.25rem; background: var(--rule); border-radius: 2px; overflow: hidden; }
+.job-bar i { display: block; height: 100%; background: #93a2aa; transition: width 0.35s cubic-bezier(.2,.7,.2,1); }
+.job.above .job-bar i { background: var(--cobalt); }
+
+.job-why { padding: 0 0 1rem 4.25rem; font-size: var(--step--1); }
+.job-why table { margin: 0 0 0.5rem; }
+.job-why p { margin: 0; color: var(--ink-soft); }
+
+.ai-line {
+  padding: 0.7rem 0 0.6rem;
+  border-bottom: 2px dashed var(--ink);
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.25rem !important;
+}
+
+@media (max-width: 860px) {
+  .scoring-grid { grid-template-columns: 1fr; }
+  .weights-panel { border-right: 0; border-bottom: 1px solid var(--rule); padding: 1rem 1.1rem 1.1rem; }
+  #weights { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.1rem; }
+  .w-row { margin-bottom: 0.35rem; }
+  .must { margin: 0.75rem 0; }
+  .ranked-panel { padding: 0.25rem 1rem 1rem; }
+  .job-head { grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0.75rem; }
+  .job-bar, .job-why { margin-left: 3.5rem; padding-left: 0; }
+  .job-flag { display: none; }
+}

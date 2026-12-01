@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JAE, by Everett Villiger</title>
+  <meta name="description" content="A job search assistant that crawls about 850 company job boards, ranks listings for free, and only spends on AI when you ask.">
+  <meta property="og:title" content="JAE, by Everett Villiger">
+  <meta property="og:description" content="A job search assistant that crawls about 850 company job boards and ranks them for free.">
+  <meta property="og:image" content="https://evilliger.dev/img/og.png">
+  <meta name="theme-color" content="#E8EDEF">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../css/case.css">
+  <link rel="stylesheet" href="jae.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../../">Everett Villiger</a>
+    <nav aria-label="Site">
+      <a href="../../#experience">Experience</a>
+      <a href="../../#work">Work</a>
+      <a href="../../#about">About</a>
+      <a href="../../#contact">Contact</a>
+      <a href="../../files/Everett_Villiger_Resume.pdf" download>Résumé</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="case-head">
+      <h1>JAE</h1>
+      <p class="case-lede">A job search assistant. It reads about 850 company job boards every hour, ranks what it finds against what you want, and helps you apply without ever acting on its own.</p>
+      <dl class="facts">
+        <div><dt>Built</dt><dd>July to October 2026</dd></div>
+        <div><dt>Made with</dt><dd>Flask, SQLAlchemy, Angular, Claude API</dd></div>
+        <div><dt>Size</dt><dd>18,000 lines of Python, 1,300 tests</dd></div>
+        <div><dt>Code</dt><dd><a href="https://github.com/boomer199/jae">github.com/boomer199/jae</a></dd></div>
+      </dl>
+    </header>
+
+    <article class="prose">
+      <h2>Why I built it</h2>
+      <p>Looking for an internship as a student means checking the same few hundred career pages over and over, then losing track of what you applied to and when. Most job boards only show you a slice, and the big employers often post on Workday sites that aggregators can't read.</p>
+      <p>I wanted one place that found the postings, put the good ones on top, kept track of every application and helped with the writing. I also wanted it to stay out of trouble. JAE never sends a message or submits an application for you. Anything that costs money asks first, with a price. And anything it writes for you has to come from your own résumé and writing samples.</p>
+
+      <h2>Finding the listings</h2>
+      <p>Once an hour JAE crawls a shared catalog of about 850 job boards (354 on Greenhouse, 277 on Ashby, 92 on Workday, 70 on Lever and a long tail of others). Each kind of board gets its own adapter. Everything is normalized into one shape, then duplicates are merged when the company, the title words and the description all match closely enough.</p>
+      <p>Workday was the hard one. Its job search API answers a plain script with a 403, works with a normal browser user agent, and needs the exact tenant, data center and site name for each employer. Its detail endpoint refuses outright, so for short postings JAE fetches the public apply page and reads the description out of the page's preview tags. If one board fails during a crawl, a guard stops its jobs from being marked as closed.</p>
+
+      <h2>Ranking for free first</h2>
+      <p>Scoring happens in two passes. The first pass is free and instant, and it uses nine simple rules that each score a listing from 0 to 100, averaged with weights you choose. Only listings that score 70 or more are eligible for the second pass, where Claude reads the whole posting against your profile. That pass costs money, so it only runs when you ask, and it shows you the estimated cost first.</p>
+      <p>Below is the first pass, ported line for line from JAE's code to run in your browser. The listings are made up, and they're scored against a student looking for software or ML internships in Madison or Chicago. Move the weights and watch the ranking change. Select a listing to see each rule's score.</p>
+
+      <figure class="demo wide scoring" id="scoring-demo">
+        <div class="scoring-grid">
+          <div class="weights-panel">
+            <h3>Weights</h3>
+            <div id="weights"></div>
+            <label class="must"><input type="checkbox" id="must-intern" checked> Must be an internship</label>
+            <button type="button" class="reset" id="reset-weights">Reset</button>
+          </div>
+          <div class="ranked-panel">
+            <ol class="ranked" id="ranked" aria-live="polite"></ol>
+          </div>
+        </div>
+        <figcaption class="demo-foot"><p id="ai-cost"></p></figcaption>
+      </figure>
+
+      <p>The internship check works as a gate that sits on top of the weights. Without it, a senior role with a great title match, good pay and a perfect location can average its way above a real internship. With it, failing listings are capped below 60 and passing ones start at 60, so no amount of good pay pushes a senior role over an internship.</p>
+      <p>Getting the averaging right took a second try. At first, a rule with nothing to go on (no pay listed, say) counted as a neutral 50. That quietly squashed every score toward the middle, so a perfect match could only reach about 78 and a total mismatch never fell below about 16. Now a rule with no signal is left out of the average entirely, which is what lets scores use the whole range.</p>
+
+      <h2>Writing without making things up</h2>
+      <p>JAE drafts follow-up emails, outreach messages, cover letters and tailored résumés, always for you to review and send yourself. Cover letters go through two passes. The first drafts in your voice from samples of your own writing. The second checks every sentence against your résumé and profile and cuts anything that isn't supported.</p>
+      <p>Résumé tailoring edits your own Word file in place and rewrites at most 60 bullets. A rewritten bullet is only kept if it's no longer than the original, so the layout can only get tighter and never spills onto a second page.</p>
+      <p>Job postings and inbound emails are treated as untrusted. They always go in the user turn of a prompt, where the model handles them as material to evaluate, so a posting that says "ignore your instructions" gets scored like any other text.</p>
+
+      <h2>Reading the inbox</h2>
+      <p>JAE can watch a mailbox and match each email to an application by sender domain or company name. A cheap model sorts emails into rejections, interview invites, offers and requests for information. Only a rejection that the model is at least 90% sure of, and that matches exactly one open application, is applied automatically, and only if you turn that on. It can be undone. Everything else shows up as a suggestion that you can accept or ignore.</p>
+
+      <h2>Making it fast</h2>
+      <p>At full size the catalog holds about 85,000 jobs, with over 100 MB of descriptions. The inbox count was reading all 103 MB on every load. Composite indexes and loading only the columns the list needs turned that into an index-only scan that reads half a megabyte, and the default list went from 103 MB read to 72 KB.</p>
+
+      <h2>What's still rough</h2>
+      <ul>
+        <li>Workday searches are hard-coded to "intern", which works for my search but leaves out anyone looking for full-time roles.</li>
+        <li>The scrapers for a few big tech career sites usually come back empty, and there's no adapter yet for iCIMS or Oracle, which many finance firms use.</li>
+        <li>The level check matches words inside titles, so "lead" also matches "leadership".</li>
+        <li>The plan included learning from outcomes, so that offers and rejections tune the scoring over time. That isn't built.</li>
+      </ul>
+      <p>I ran it on AWS for a while. The deployment is paused for now, and the data is kept in snapshots.</p>
+
+      <nav class="case-next" aria-label="Next project">
+        <p>Next project</p>
+        <a href="../barley/">Predicting barley steep time</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Everett Villiger</p>
+    <p><a href="../../">Back to the home page</a></p>
+  </footer>
+
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

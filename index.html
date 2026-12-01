@@ -1,178 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Everett Villiger — Developer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Everett Villiger</title>
+  <meta name="description" content="Everett Villiger studies math and computer science at UW–Madison and builds software for seeing and explaining hard ideas.">
+  <meta property="og:title" content="Everett Villiger">
+  <meta property="og:description" content="Math and computer science at UW–Madison. Projects, research and experience.">
+  <meta property="og:image" content="https://evilliger.dev/img/og.png">
+  <meta property="og:url" content="https://evilliger.dev">
+  <meta name="theme-color" content="#E8EDEF">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <nav class="nav">
-        <div class="nav-logo">Everett Villiger</div>
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#work">Work</a>
-        </div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top">Everett Villiger</a>
+    <nav aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="files/Everett_Villiger_Resume.pdf" download>Résumé</a>
     </nav>
+  </header>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero-content">
-                <h1 class="hero-title">
-                    <span class="line">
-                        <span class="word" style="--delay: 0">Software Engineer</span>
-                    </span>
-                    <span class="line">
-                        <span class="word accent" style="--delay: 1">&</span>
-                    </span>
-                    <span class="line">
-                        <span class="word" style="--delay: 2">Problem Solver</span>
-                    </span>
-                </h1>
-                <p class="hero-subtitle-container">
-                    <p class="hero-subtitle fade-in" style="--delay: 4">
-                        Mathematics & Computer Science
-                    </p><p class="hero-subtitle fade-in" style="--delay: 4.5">
-                        University of Wisconsin
-                    </p>
-                    <p class="hero-subtitle fade-in" style="--delay: 5">
-                        Expected Graduation Spring 2028
-                    </p>
-                </p>
-            </div>
-        </section>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="stage" id="stage"></div>
 
-        <!-- About & Contact Section -->
-        <section id="about" class="section about">
-            <div class="about-content">
-                <div class="about-sidebar reveal-up">
-                    <div class="about-headshot">
-                        <img src="headshot.png" alt="Everett Villiger">
-                    </div>
-                    
-                    <div class="contact-links">
-                        <a href="https://www.linkedin.com/in/everett-villiger-622002295" target="_blank" class="contact-link-primary">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                            </svg>
-                            <span>LinkedIn</span>
-                        </a>
-                        <a href="https://github.com/boomer199" target="_blank" class="contact-link-primary">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-                            </svg>
-                            <span>GitHub</span>
-                        </a>
-                        <a href="mailto:ec.villiger@gmail.com" class="contact-link-primary">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="4" width="20" height="16" rx="2"/>
-                                <path d="M22 6L12 13L2 6"/>
-                            </svg>
-                            <span>Email Me</span>
-                        </a>
-                    </div>
-                </div>
-                
-                <div class="about-main">
-                    <div class="about-text">
-                        <p class="large-text reveal-up">
-                            I'm a mathematics and computer science student at the <span class="highlight">University of Wisconsin</span>, 
-                            passionate about using technology to solve 
-                            <span class="highlight">business challenges</span> and enhance <span class="highlight">user experience</span>.
-                        </p>
-                        <p class="reveal-up" style="--delay: 0.1s">
-                            From placing 2nd out of 80 teams at CheeseHacks with a real-time 3D reconstruction system, to building 
-                            Veida AI serving thousands of students, I thrive on turning complex ideas into 
-                            polished products. I'm a Dean's List student with a 3.73 GPA, Eagle Scout, and Marathon runner.
-                        </p>
-                    </div>
-                    
-                    <div class="skills reveal-up" style="--delay: 0.2s">
-                        <div class="skill-group">
-                            <h4>Languages</h4>
-                            <ul>
-                                <li>Python</li>
-                                <li>Java</li>
-                                <li>JavaScript</li>
-                                <li>HTML/CSS</li>
-                                <li>SQL</li>
-                            </ul>
-                        </div>
-                        <div class="skill-group">
-                            <h4>Technologies</h4>
-                            <ul>
-                                <li>Flask / Express</li>
-                                <li>MongoDB</li>
-                                <li>PyTorch / Numpy</li>
-                                <li>ThreeJS</li>
-                                <li>Git</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <div class="hero-text">
+        <h1 id="hero-title">Everett<br>Villiger</h1>
+        <p class="lede">I study math and computer science at UW–Madison and build tools that make hard ideas easier to see.</p>
+      </div>
 
-        <!-- Work Section -->
-        <section id="work" class="section work">
-            <div class="section-header">
-                <h2 class="section-title reveal">Selected Work</h2>
-            </div>
-            
-            <div class="projects">
-                <article class="project reveal-up">
-                    <a href="https://github.com/boomer199/Veida-AI" target="_blank">
-                        <div class="project-info">
-                            <h3>Veida AI</h3>
-                            <p>LLM-powered study platform for 3K+ students with AI flashcards, notes & review plans</p>
-                            <span class="year">2024</span>
-                        </div>
-                        <div class="project-image">
-                            <img src="01.png" alt="Veida AI">
-                        </div>
-                    </a>
-                    
-                </article>
+      <div class="hero-panel">
+        <p class="readout" id="readout" aria-live="polite"></p>
+        <div class="hero-controls">
+          <label class="circles" for="circles">Circles <input type="range" id="circles" min="1" max="200" value="50"> <output id="circles-out" for="circles">50</output></label>
+          <button type="button" id="rebuild">Build it up again</button>
+          <button type="button" id="back-to-pi" class="quiet" hidden>Back to π</button>
+        </div>
+        <p class="hint"><span class="hint-mouse">Draw any closed shape on the right with your mouse, and the circles will work out how to trace it.</span><span class="hint-touch">Draw any closed shape in the box above with your finger, and the circles will work out how to trace it.</span></p>
+      </div>
+    </section>
 
-                <article class="project reveal-up" style="--delay: 0.1s">
-                    <a href="https://github.com/orgs/Boomer-Cheese/repositories" target="_blank">
-                        <div class="project-info">
-                            <h3>CheeseHacks 3D Reconstruction</h3>
-                            <p>2nd place — Real-time 3D object reconstruction using Gaussian splatting</p>
-                            <span class="year">2024</span>
-                        </div>
-                        <div class="project-image">
-                            <img src="02.png" alt="CheeseHacks 3D Reconstruction">
-                        </div>
-                    </a>
-                    
-                </article>
+    <section class="experience" id="experience" aria-labelledby="exp-title">
+      <div class="section-head">
+        <h2 id="exp-title">Experience</h2>
+        <a class="resume" href="files/Everett_Villiger_Resume.pdf" download>Download my résumé (PDF, October 2026)</a>
+      </div>
+      <ol class="timeline">
+        <li>
+          <p class="when">Aug 2026 to now</p>
+          <div>
+            <h3>Undergraduate Researcher, USDA Barley Prediction Project</h3>
+            <p class="where">Madison, Wisconsin</p>
+            <p>I'm building the dataset and the steep-time models for Dr. Mahalingam's group, and we review the results together every week. The project is still going, and the barley entry under Work shows where it stands.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Jun to Aug 2026</p>
+          <div>
+            <h3>Software Engineering Intern, Valitana</h3>
+            <p class="where">Stamford, Connecticut</p>
+            <p>Valitana's platform helps more than 100 institutions manage structured credit (CLOs, ABS and CMBS). I shipped over 20 features and fixes across Angular and ASP.NET Core in the Analytics product.</p>
+            <p>I also designed and built an AI scenario generator on AWS Bedrock that cut analysts' setup time by about 80%. It checks the model's output against JSON Schema and Protobuf contracts and asks the model to correct itself when something doesn't match.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Apr to Jun 2023</p>
+          <div>
+            <h3>Website Intern, California Citizens Redistricting Commission</h3>
+            <p class="where">Remote</p>
+            <p>I rebuilt more than 400 public redistricting documents with accessible markup so they work with screen readers and meet WCAG 2.1.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Summers 2022 and 2023</p>
+          <div>
+            <h3>Adventure Activities Operator, Telski</h3>
+            <p class="where">Telluride, Colorado</p>
+            <p>I ran ticket entry for the mountain bike park, which saw more than 200 guests a day, and did the safety checks at the bungee jump.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
 
-                <article class="project reveal-up" style="--delay: 0.2s">
-                    <a href="https://github.com/boomer199/Easy-Ice-Cream-Cruise" target="_blank">
-                        <div class="project-info">
-                            <h3>Multiplayer Racing Game</h3>
-                            <p>Third-person web racing game with WebSockets, ThreeJS & physics simulation</p>
-                            <span class="year">2024</span>
-                        </div>
-                        <div class="project-image">
-                            <img src="03.png" alt="Multiplayer Racing Game">
-                        </div>
-                    </a>
-                    
-                </article>
-            </div>
-        </section>
-    </main>
+    <section class="work" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Work</h2>
 
-    <footer class="footer">
-        <span>© 2026</span>
-    </footer>
+      <article class="project">
+        <p class="project-year">2026</p>
+        <div class="project-body">
+          <h3><a href="work/jae/">JAE</a></h3>
+          <p>A job search assistant for me and a few friends. It pulls listings from about 850 company career sites, including Workday portals that most job boards can't read, and ranks them with a free rule-based pass. It only pays for AI scoring on the strongest matches, and only when you ask.</p>
+          <p>It also drafts tailored résumés, cover letters and outreach from your own writing, and it reads your inbox so a rejection closes its application. It never sends anything on its own.</p>
+          <p class="project-meta">Flask, SQLAlchemy, Angular and the Claude API. July to October 2026.</p>
+          <p class="project-links"><a href="work/jae/">Try the ranking</a><a href="https://github.com/boomer199/jae">Code on GitHub</a></p>
+        </div>
+        <figure class="project-media rank-mini">
+          <figcaption>JAE's free first pass on made-up listings, from the demo in the write-up</figcaption>
+          <ol>
+            <li class="up"><b>96</b><span>Software Engineer Intern<small>Madison, WI</small></span></li>
+            <li class="up"><b>94</b><span>Machine Learning Intern<small>Remote</small></span></li>
+            <li class="up"><b>88</b><span>Software Engineering Intern<small>New York, NY</small></span></li>
+            <li class="cut" aria-hidden="true">Below 70 is never sent to AI review</li>
+            <li><b>68</b><span>Data Analyst Co-op<small>Minneapolis, MN</small></span></li>
+            <li><b>42</b><span>Senior Backend Engineer<small>Chicago, IL</small></span></li>
+          </ol>
+        </figure>
+      </article>
 
-    <script src="script.js"></script>
+      <article class="project">
+        <p class="project-year">2026</p>
+        <div class="project-body">
+          <h3><a href="work/barley/">Predicting barley steep time</a></h3>
+          <p>Ongoing research with Dr. Mahalingam's group on USDA malting lab data. I merged eight lab workbooks into one dataset of 10,776 samples from 2007 to 2011, and I'm modeling how long each sample needs to steep from measurements of the raw grain.</p>
+          <p>So far, a simple lookup table on kernel weight predicts a crop year it hasn't seen better than XGBoost does (1.25 hours of average error against 1.65).</p>
+          <p class="project-meta">Python, pandas, scikit-learn and XGBoost. In progress since August 2026.</p>
+          <p class="project-links"><a href="work/barley/">Read the results so far</a></p>
+        </div>
+        <figure class="project-media chart">
+          <figcaption>How closely each grain measurement tracks steep time (correlation over 9,664 samples)</figcaption>
+          <ol class="bars">
+            <li style="--v:.91"><span>Kernel weight</span><b>+0.91</b></li>
+            <li style="--v:.53"><span>Plumpness</span><b>+0.53</b></li>
+            <li style="--v:.26" class="neg"><span>Protein</span><b>−0.26</b></li>
+            <li style="--v:.23"><span>Colour</span><b>+0.23</b></li>
+            <li style="--v:.12" class="neg"><span>Sample size</span><b>−0.12</b></li>
+            <li style="--v:.01"><span>Moisture</span><b>+0.01</b></li>
+          </ol>
+        </figure>
+      </article>
+
+      <article class="project">
+        <p class="project-year">2024</p>
+        <div class="project-body">
+          <h3><a href="https://github.com/orgs/Boomer-Cheese/repositories">3D reconstruction at CheeseHacks</a></h3>
+          <p>Our team placed second out of more than 80 teams at CheeseHacks, UW–Madison's machine learning hackathon. You record a short video walking around an object, and the system turns it into a 3D model you can rotate in the browser.</p>
+          <p>The model is built with Gaussian splatting, which represents the object as a cloud of small, soft, colored blobs fitted to the video frames, so it renders quickly in a web viewer.</p>
+          <p class="project-meta">JavaScript and Gaussian splatting. November 2024.</p>
+          <p class="project-links"><a href="https://github.com/orgs/Boomer-Cheese/repositories">Code on GitHub</a></p>
+        </div>
+        <figure class="project-media">
+          <img src="img/02.jpg" alt="Three photos of an office chair become a camera path and point cloud, then a 3D model in a web viewer." width="1100" height="990" loading="lazy">
+        </figure>
+      </article>
+
+      <article class="project">
+        <p class="project-year">2024</p>
+        <div class="project-body">
+          <h3><a href="https://github.com/boomer199/Veida-AI">Veida AI</a></h3>
+          <p>A study app that more than 3,000 high school and college students used. You upload class material, and it writes lecture notes and multiple choice practice questions, then schedules when you should review each course.</p>
+          <p>The OpenAI prompts had to return the same structure every time (LaTeX for math and JSON for questions), because the app parses every question and tracks how often you've seen it.</p>
+          <p class="project-meta">Next.js, Flask, MongoDB and the OpenAI API. June to August 2024.</p>
+          <p class="project-links"><a href="https://github.com/boomer199/Veida-AI">Code on GitHub</a></p>
+        </div>
+        <figure class="project-media">
+          <img src="img/01.jpg" alt="A Veida AI multiple choice question about the nervous system, answered correctly." width="739" height="819" loading="lazy">
+        </figure>
+      </article>
+
+      <article class="project">
+        <p class="project-year">2024</p>
+        <div class="project-body">
+          <h3><a href="https://github.com/boomer199/Easy-Ice-Cream-Cruise">Easy Ice Cream Cruise</a></h3>
+          <p>A multiplayer racing game in the browser. One player hosts a room and shares a short code, and everyone else joins and races in third person.</p>
+          <p>Each car is a cannon.js raycast vehicle, so the wheels have their own suspension and grip, and Three.js draws the scene. An Express server relays every player's position over WebSockets.</p>
+          <p class="project-meta">JavaScript, Three.js, cannon.js and WebSockets. 2024.</p>
+          <p class="project-links"><a href="https://github.com/boomer199/Easy-Ice-Cream-Cruise">Code on GitHub</a></p>
+        </div>
+        <figure class="project-media">
+          <img src="img/03.jpg" alt="The game's lobby with host and join options, next to two cars racing with a lap timer." width="1100" height="584" loading="lazy">
+        </figure>
+      </article>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <div class="about-grid">
+        <img class="headshot" src="img/headshot.jpg" alt="Everett Villiger smiling, in a blue checked shirt." width="900" height="900" loading="lazy">
+        <div class="about-text">
+          <p>I'm in my third year at the University of Wisconsin–Madison, working toward degrees in computer science and mathematics with a certificate in business. I graduate in May 2028.</p>
+          <p>Analysis, probability and linear algebra are the classes I enjoy most, and a lot of my side projects come from wanting to show those ideas well. Outside class I'm in the Project Management Club and the Madison Philosophy Society.</p>
+          <p>I'm an Eagle Scout and I've run a marathon. These days you'll find me climbing, skiing, on a bike, or losing at Settlers of Catan.</p>
+          <p class="tools">I write Python, TypeScript, C# and Java, and I've shipped with Angular, React, ASP.NET Core, Flask, Express, MongoDB and AWS Bedrock.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>I'm open to internships for summer 2027. Email is the quickest way to reach me.</p>
+      <a class="email" href="#contact" data-user="ec.villiger" data-domain="gmail.com">ec dot villiger at gmail dot com</a>
+      <ul class="elsewhere">
+        <li><a href="https://github.com/boomer199">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/everettvilliger">LinkedIn</a></li>
+        <li><a href="files/Everett_Villiger_Resume.pdf" download>Résumé (PDF)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Everett Villiger</p>
+    <p><a href="https://github.com/boomer199/boomer199.github.io">Source for this site</a></p>
+  </footer>
+
+  <script type="module" src="js/fourier.js"></script>
+  <script src="js/contact.js" defer></script>
 </body>
 </html>
