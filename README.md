@@ -9,7 +9,6 @@ Personal site for Everett Villiger. Plain HTML, CSS and JavaScript, served by Gi
 - `js/scroll.js`: the timeline rail and the project pictures opening as they scroll in
 - `js/contact.js`: builds the email link on click so the address isn't in the source
 - `img/`: project images and headshot
-- `files/`: the résumé PDF
 - `css/case.css`: shared layout for the project write-ups
 - `work/jae/`: JAE write-up, with a browser port of its free scoring pass (`score.js`) run on made-up listings
 - `work/barley/`: barley write-up, with binned counts of kernel weight against steep time

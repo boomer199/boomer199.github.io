@@ -219,7 +219,6 @@ main,
 /* Section headings */
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
 .section-head h2 { margin-bottom: 0 !important; }
-.resume { font-weight: 600; text-decoration-color: var(--cobalt); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
 .work > h2,
 .experience .section-head h2,
 .about > h2,
